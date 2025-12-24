@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Pro</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link id="theme" rel="stylesheet" href="css/dark.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- 🔄 Animated Loader -->
+  <div class="loader" id="loader">
+    <div class="spinner"></div>
+    <p>Fetching weather data...</p>
+  </div>
+
+  <!-- 🌐 Header -->
+  <header class="glass-header">
+    <h1 class="logo">🌦 Weather <span>Pro</span></h1>
+
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="forecast.html">30-Day</a>
+      <a href="about.html">About</a>
+      <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">🌓</button>
+    </nav>
+  </header>
+
+  <!-- 🌤 Main Weather Card -->
+  <main>
+    <section class="weather-card advanced-card">
+
+      <!-- 🔍 Search Section -->
+      <div class="search-area">
+        <input type="text" id="city" placeholder="Search city..." autocomplete="off" aria-label="City name">
+
+        <button class="search-btn" onclick="getWeather()">🔍</button>
+        <button class="gps-btn" onclick="getLocation()" title="Use current location">📍</button>
+
+      </div>
+
+      <!-- 🌆 City & Weather Info -->
+      <div class="weather-info fade-in">
+        <h2 id="cityName">City Name</h2>
+        <div class="temp-row">
+          <h1 id="temp">--°C</h1>
+          <button class="unit-btn" onclick="toggleUnit()">°C / °F</button>
+        </div>
+        <p id="desc">Weather Condition</p>
+      </div>
+
+      <!-- 📊 Extra Details -->
+      <div class="extra animated-stats">
+        <div class="stat">
+          <span id="humidity">--%</span>
+          <small>Humidity</small>
+        </div>
+        <div class="stat">
+          <span id="wind">-- km/h</span>
+          <small>Wind</small>
+        </div>
+        <div class="stat">
+          <span id="pressure">-- hPa</span>
+          <small>Pressure</small>
+        </div>
+      </div>
+
+      <!-- ⭐ Saved Cities -->
+      <div class="saved-cities">
+        <h4>⭐ Saved Cities</h4>
+        <div id="cityList">
+          <span class="city-pill">Bengaluru</span>
+          <span class="city-pill">Delhi</span>
+          <span class="city-pill">Mumbai</span>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- 🌧 Weather Background Animation -->
+  <div id="weather-animation"></div>
+
+  <!-- 🔻 Footer -->
+  <footer class="footer-text">
+    © 2025 <strong>Weather Pro</strong> | Designed for Academic & Portfolio Projects
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/location.js"></script>
+
+  <!-- ⏳ Loader Control -->
+  <script>
+    window.onload = () => {
+      document.getElementById("loader").style.display = "none";
+    };
+  </script>
+  <!-- 🌤 Animated Weather Background -->
+  <div id="weather-bg"></div>
+
+</body>
+
+</html>

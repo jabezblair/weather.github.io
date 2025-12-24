@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Weather Pro</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+
+    <style>
+        .about-container {
+            max-width: 900px;
+            margin: 80px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            text-align: center;
+            animation: fadeSlide 1.2s ease;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .about-title {
+            font-size: 42px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .about-title span {
+            color: #ffd700;
+        }
+
+        .about-desc {
+            font-size: 18px;
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 35px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            padding: 25px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.15);
+            transition: 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .footer-text {
+            margin-top: 40px;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+    <!-- 🌐 Header -->
+    <header class="glass-header">
+        <h1 class="logo">🌦 Weather <span>Pro</span></h1>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="forecast.html" class="active">30-Day</a>
+            <a href="about.html">About</a>
+            <button class="theme-btn" onclick="toggleTheme()">🌓</button>
+        </nav>
+    </header>
+
+<body>
+
+    <section class="about-container">
+        <h1 class="about-title">
+            About <span>Weather Pro</span>
+        </h1>
+
+        <p class="about-desc">
+            Weather Pro is an <strong>advanced, animated, and responsive weather forecast web application</strong>
+            developed using <strong>HTML, CSS, JavaScript</strong> and real-time weather APIs.
+            It provides accurate forecasts, location-based weather updates, and visually engaging
+            weather animations for an enhanced user experience.
+        </p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>🌍 Real-Time Weather</h3>
+                <p>Live weather data using OpenWeather API with city & GPS support.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📅 30-Day Forecast</h3>
+                <p>Extended monthly forecast with animated daily cards.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🌗 Dark / Light Mode</h3>
+                <p>Animated theme toggle with smooth transitions.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🌧 Weather Effects</h3>
+                <p>Dynamic rain, snow, and cloud animations based on conditions.</p>
+            </div>
+        </div>
+
+        <p class="footer-text">
+            © 2025 Weather Pro | Designed for Academic & Portfolio Projects
+        </p>
+    </section>
+
+    <script src="js/theme.js"></script>
+</body>
+
+</html>

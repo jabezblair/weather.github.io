@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30-Day Forecast | Weather Pro</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link id="theme" rel="stylesheet" href="css/dark.css">
+
+  <style>
+    /* 📅 Forecast Layout */
+    .forecast-container {
+      max-width: 1200px;
+      margin: 90px auto 40px;
+      padding: 20px;
+    }
+
+    .forecast-title {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 30px;
+      animation: fadeDown 1s ease;
+    }
+
+    .forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    /* 🧊 Day Card */
+    .day-card {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      border-radius: 25px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      transition: 0.4s;
+      animation: slideUp 0.8s ease;
+    }
+
+    .day-card:hover {
+      transform: translateY(-12px) scale(1.05);
+    }
+
+    .day-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .day-card img {
+      width: 70px;
+      margin: 10px 0;
+    }
+
+    .day-card .temp {
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .day-card .desc {
+      font-size: 14px;
+      opacity: 0.85;
+    }
+
+    /* 📱 Responsive */
+    @media(max-width:500px) {
+      .forecast-title {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🌤 Animated Weather GIF Background -->
+  <div id="weather-bg" class="bg-clouds"></div>
+
+  <!-- 🌐 Header -->
+  <header class="glass-header">
+    <h1 class="logo">🌦 Weather <span>Pro</span></h1>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="forecast.html" class="active">30-Day</a>
+      <a href="about.html">About</a>
+      <button class="theme-btn" onclick="toggleTheme()">🌓</button>
+    </nav>
+  </header>
+
+  <!-- 📅 Forecast Section -->
+  <section class="forecast-container">
+    <h1 class="forecast-title">📅 30-Day Weather Forecast</h1>
+
+    <div class="forecast-grid" id="forecastGrid">
+      <!-- JS will auto-generate 30 cards -->
+    </div>
+  </section>
+
+  <!-- 🔻 Footer -->
+  <footer class="footer-text">
+    © 2025 Weather Pro | Extended Forecast Module
+  </footer>
+
+  <script src="js/theme.js"></script>
+
+  <!-- 📅 Forecast Logic (Demo / API-Ready) -->
+  <script>
+    const forecastGrid = document.getElementById("forecastGrid");
+
+    const demoConditions = [
+      { icon: "☀", desc: "Sunny", temp: 32 },
+      { icon: "☁", desc: "Cloudy", temp: 29 },
+      { icon: "🌧", desc: "Rainy", temp: 26 },
+      { icon: "⛈", desc: "Storm", temp: 25 },
+      { icon: "❄", desc: "Snow", temp: 5 }
+    ];
+
+    // Generate 30-Day Cards
+    for (let i = 1; i <= 30; i++) {
+      const weather = demoConditions[i % demoConditions.length];
+
+      const card = document.createElement("div");
+      card.className = "day-card";
+
+      card.innerHTML = `
+    <h3>Day ${i}</h3>
+    <div style="font-size:40px">${weather.icon}</div>
+    <p class="temp">${weather.temp}°C</p>
+    <p class="desc">${weather.desc}</p>
+  `;
+
+      forecastGrid.appendChild(card);
+    }
+  </script>
+
+</body>
+
+</html>
